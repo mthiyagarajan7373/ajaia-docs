@@ -1,0 +1,1 @@
+import {prisma} from "@/lib/prisma"; export async function accessible(id:string,userId:string){return prisma.document.findFirst({where:{id,OR:[{ownerId:userId},{shares:{some:{userId}}}]}});}

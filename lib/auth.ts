@@ -1,0 +1,1 @@
+import {cookies} from "next/headers"; import {prisma} from "@/lib/prisma"; export async function currentUser(){const c=await cookies();const id=c.get("ajaia_user")?.value;if(id){const u=await prisma.user.findUnique({where:{id}});if(u)return u;}return prisma.user.findUnique({where:{email:"alex@ajaia.demo"}});}
